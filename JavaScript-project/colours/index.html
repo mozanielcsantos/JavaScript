@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mozaniel Santos</title>
+
+<style>
+    body{
+        margin:0;
+        font-family: Arial, sans-serif;
+    }
+
+    /* This is the stripe at the top */
+    #colour-area{
+        padding:40px;
+        background-color: lightgray;
+        text-align:left;
+    }
+</style>
+
+</head>
+
+<body>
+
+<section id="colour-area">
+    <h2>
+        Background Colour <span id="box-colour"></span>
+    </h2>
+
+    <button id="btn-change-colour">Click me</button>
+</section>
+
+<script>
+
+const btnChangeColour = document.getElementById('btn-change-colour');
+const boxColour = document.getElementById('box-colour');
+const colourArea = document.getElementById('colour-area');
+
+function getRandomNumber(max){
+    return Math.floor(Math.random() * max);
+}
+
+btnChangeColour.addEventListener('click', () => {
+
+    const arrColour = [0,1,2,3,4,5,6,7,8,9,'A','B','C','D','E','F'];
+    let strHexColour = '#';
+
+    for(let i = 0; i < 6; i++){
+        strHexColour += arrColour[getRandomNumber(arrColour.length)];
+    }
+
+    boxColour.innerText = strHexColour;
+
+    /* change only the stripe colour */
+    colourArea.style.backgroundColor = strHexColour;
+
+});
+
+</script>
+
+</body>
+</html>

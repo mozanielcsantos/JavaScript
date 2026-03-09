@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mozaniel Santos - 76266</title>
+
+<style>
+    body{
+        font-family: Arial;
+        text-align:center;
+        margin-top:100px;
+    }
+
+    #box-counter{
+        font-size:60px;
+        margin:20px;
+        color:#222;
+    }
+
+    button{
+        padding:10px 20px;
+        margin:5px;
+        font-size:16px;
+        cursor:pointer;
+    }
+</style>
+
+</head>
+<body>
+
+<h2>Counter</h2>
+
+<div id="box-counter">0</div>
+
+<div id="container-buttons">
+
+    <button id="btn-increment">Increase</button>
+    <button id="btn-reset">Reset</button>
+    <button id="btn-decrement">Decrease</button>
+
+</div>
+
+<script>
+
+    // counter starting value
+    let counter = 0;
+
+    // selecting elements from HTML
+    const boxCounter = document.getElementById('box-counter');
+
+    const btnIncrement = document.getElementById('btn-increment');
+    const btnReset = document.getElementById('btn-reset');
+    const btnDecrement = document.getElementById('btn-decrement');
+
+
+    // function to update number and color
+    function updateCounter(){
+
+        boxCounter.textContent = counter;
+
+        if(counter > 0){
+            boxCounter.style.color = "green";
+        }
+        else if(counter < 0){
+            boxCounter.style.color = "red";
+        }
+        else{
+            boxCounter.style.color = "#222";
+        }
+    }
+
+
+    // increase button
+    btnIncrement.addEventListener("click", function(){
+        counter++;
+        updateCounter();
+    });
+
+
+    // decrease button
+    btnDecrement.addEventListener("click", function(){
+        counter--;
+        updateCounter();
+    });
+
+
+    // reset button
+    btnReset.addEventListener("click", function(){
+        counter = 0;
+        updateCounter();
+    });
+
+</script>
+
+</body>
+</html>
